@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SingletoneMono<T> : MonoBehaviour where T : Component {
     private static T instance;
