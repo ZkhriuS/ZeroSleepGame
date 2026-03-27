@@ -2,6 +2,6 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour {
     private void Awake() {
-        CameraController.Instance.target = transform;
+        CameraController.Instance.SetTarget(transform);
     }
 }

@@ -1,4 +1,6 @@
 using Cysharp.Threading.Tasks;
+using UnityEngine.SceneManagement;
+
 public class GameState : SingletoneMono<GameState> {
     private StateMachine stateMachine;
     private bool inited;
@@ -30,9 +32,12 @@ public class GameState : SingletoneMono<GameState> {
 
 public class RootState : IStateBase {
     public async UniTask Enter() {
-        await SceneLoader.SwitchSceneAsync(SceneLoader.Root);
+        if (SceneManager.GetActiveScene().name != SceneLoader.Root) {
+            await SceneLoader.SwitchSceneAsync(SceneLoader.Root);
+        }
+
         await Init();
-        await GameState.Instance.Set<GameplayState>();
+        await GameStateMachine.Set<GameplayState>();
     }
 
     private async UniTask Init() {
@@ -43,17 +48,9 @@ public class RootState : IStateBase {
     }
 }
 
-public class MenuState : IStateBase {
-    public async UniTask Enter() {
-        await SceneLoader.SwitchSceneAsync(SceneLoader.Gameplay);
-    }
-
-    public async UniTask Exit() {
-    }
-}
-
 public class GameplayState : IStateBase {
     public async UniTask Enter() {
+        await SceneLoader.SwitchSceneAsync(SceneLoader.Gameplay);
     }
 
     public async UniTask Exit() {
