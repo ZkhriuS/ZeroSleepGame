@@ -8,6 +8,7 @@ public class RootEntry : EntryBase {
         await base.Initialize();
         await UniTask.Delay(300);
         await Curtain.Instance.SetRootSlider(0.3f);
+
         foreach (var go in gameObjects) {
             var newGo = GameObject.Instantiate(go);
             DontDestroyOnLoad(newGo);

@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public static class SceneLoader {
     public static string Root = "Root";
-    public static string Gameplay = "Gameplay";
+    public static string Game = "Game";
 
     public static async UniTask SwitchSceneAsync(string newScene) {
         Scene currentScene = SceneManager.GetActiveScene();

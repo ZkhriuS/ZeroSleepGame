@@ -1,11 +1,15 @@
 using UnityEngine;
 
 public class PlayerInput : MonoBehaviour {
-    public Joystick joystick;
     public Rigidbody rb;
     public float moveSpeed = 5;
     public float moveAcceleration = 5;
     public float rotateSpeed = 5;
+    public FloatingJoystick joystick;
+
+    void Start() {
+        joystick = FloatingJoystick.Instance;
+    }
 
     private void FixedUpdate() {
         var movement = new Vector3(joystick.Horizontal, 0, joystick.Vertical);

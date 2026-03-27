@@ -11,5 +11,11 @@ public class SingletoneMono<T> : MonoBehaviour where T : Component {
             return instance;
         }
     }
+
+    void Awake() {
+        if (instance == null) {
+            instance = this as T;
+        }
+    }
 }
 

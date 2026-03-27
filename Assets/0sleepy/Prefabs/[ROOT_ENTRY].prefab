@@ -44,7 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14951be678a9e1d4683d61c33d02153f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RootEntry
-  loadSlider: {fileID: 0}
   gameObjects:
-  - {fileID: 3277657179973429205, guid: cfeaadb5865c48e4b9e31c94212da477, type: 3}
-  loadDuration: 0.1
+  - {fileID: 6336583442731216022, guid: 77142095ddf3b204b80e870cf954ead8, type: 3}

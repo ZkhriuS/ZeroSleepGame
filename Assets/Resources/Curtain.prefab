@@ -204,7 +204,7 @@ MonoBehaviour:
   image: {fileID: 3226683751655409338}
   rootSlider: {fileID: 2957962676694829561}
   rootBox: {fileID: 3243949111053357283}
-  duration: 3
+  duration: 0.5
 --- !u!114 &165624083172637428
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -11,7 +11,7 @@ public class RootState : IStateBase {
         await UniTask.Yield();
         RootEntry entry = GameObject.FindFirstObjectByType<RootEntry>();
         await entry.Initialize();
-        await GameStateMachine.Set<GameplayState>();
+        await GameStateMachine.Set<GameState>();
     }
 
     private async UniTask Init() {
