@@ -18,10 +18,6 @@ public class StateMachine {
         current = states[typeof(T)];
         await current.Enter();
     }
-
-    public void SetEmpty<T>() where T : IStateBase {
-        current = states[typeof(T)];
-    }
 }
 
 public interface IStateBase {
