@@ -5,7 +5,7 @@ public class CameraController : SingletoneMono<CameraController> {
     public Vector3 offset;
     public float smoothes = 100f;
 
-    private void LateUpdate() {
+    private void Update() {
         if (target == null) {
             return;
         }
