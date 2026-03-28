@@ -1,0 +1,18 @@
+using UnityEngine;
+
+public class CollectableBase : MonoBehaviour {
+    private bool collected = false;
+    void OnCollisionEnter(Collision collisionInfo) {
+        if (collected) return;
+        if (LayerUtils.IsLayer(collisionInfo.gameObject, LayerType.Player)) {
+            collected = true;
+            Debug.Log($"{nameof(CollectableBase)}  {name}");
+            Collect(this);
+            Destroy(gameObject);
+        }
+    }
+
+    public virtual void Collect(CollectableBase c) {
+
+    }
+}

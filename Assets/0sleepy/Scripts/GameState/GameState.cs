@@ -12,5 +12,6 @@ public class GameState : IStateBase {
     }
 
     public async UniTask Exit() {
+        await Curtain.Instance.Show();
     }
 }
