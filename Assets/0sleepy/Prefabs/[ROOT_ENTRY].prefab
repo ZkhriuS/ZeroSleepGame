@@ -46,3 +46,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RootEntry
   gameObjects:
   - {fileID: 8515951983719125190, guid: d49691f0d144e1e4185cb08820bc292e, type: 3}
+  - {fileID: 8670120075643548465, guid: 42884f7eb20fd314288feb6e1bee396f, type: 3}

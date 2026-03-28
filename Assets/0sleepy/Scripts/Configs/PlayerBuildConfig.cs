@@ -11,4 +11,5 @@ public enum PlayerBuildType {
     None,
     Build1,
     Build2,
+    FinalBuild,
 }

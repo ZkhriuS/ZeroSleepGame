@@ -20,6 +20,16 @@ public class GameController : SingletoneMono<GameController> {
     private void LoseGame() {
         Debug.Log("Lose Game");
     }
+
+    private void Update() {
+        if (Input.GetKeyDown(KeyCode.B)) {
+            PopupManager.Instance.Show<WinPopup>();
+        }
+
+        if (Input.GetKeyDown(KeyCode.N)) {
+            PopupManager.Instance.HideLast();
+        }
+    }
 }
 
 

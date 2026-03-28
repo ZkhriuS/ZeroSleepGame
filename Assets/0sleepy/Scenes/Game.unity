@@ -604,6 +604,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1490842870}
     m_Modifications:
+    - target: {fileID: 1792151424439694348, guid: 9feb4f27fd3336544a8ad255e8cdb269, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5982545926064493145, guid: 9feb4f27fd3336544a8ad255e8cdb269, type: 3}
       propertyPath: m_Name
       value: HUD

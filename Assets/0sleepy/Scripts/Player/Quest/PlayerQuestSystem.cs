@@ -12,6 +12,8 @@ public class PlayerQuestSystem : SingletoneMono<PlayerQuestSystem> {
         quests.Add(new FirstBuild(this));
         quests.Add(new SecondCollect(this));
         quests.Add(new SecondBuild(this));
+        quests.Add(new FinalCollect(this));
+        quests.Add(new FinalBuild(this));
         SetCurrent(quests[CurrentIndex]);
     }
 
@@ -39,7 +41,6 @@ public class PlayerQuestSystem : SingletoneMono<PlayerQuestSystem> {
 }
 
 public interface IQuestBase {
-    public PlayerQuestType Type { get; }
     void Init();
     void Check();
     void Complete();
@@ -47,7 +48,6 @@ public interface IQuestBase {
 
 public abstract class QuestBase : IQuestBase {
     protected PlayerQuestSystem playerQuestSystem;
-    public abstract PlayerQuestType Type { get; }
 
     public QuestBase(PlayerQuestSystem playerQuestSystem) {
         this.playerQuestSystem = playerQuestSystem;
@@ -62,14 +62,13 @@ public abstract class QuestBase : IQuestBase {
     }
 }
 
-public class FirstCollect : QuestBase {
-    public FirstCollect(PlayerQuestSystem playerQuestSystem) : base(playerQuestSystem) {
+
+public class FinalCollect : QuestBase {
+    public FinalCollect(PlayerQuestSystem playerQuestSystem) : base(playerQuestSystem) {
     }
 
-    public override PlayerQuestType Type => PlayerQuestType.first_collect;
-
     public override void Check() {
-        if (PlayerResources.Instance.Wood >= 5) {
+        if (PlayerResources.Instance.Wood >= 5 && PlayerResources.Instance.Wood >= 5) {
             playerQuestSystem.NextQuest();
         }
     }
@@ -78,59 +77,20 @@ public class FirstCollect : QuestBase {
     }
 }
 
-public class SecondCollect : QuestBase {
-    public SecondCollect(PlayerQuestSystem playerQuestSystem) : base(playerQuestSystem) {
+public class FinalBuild : QuestBase {
+    public FinalBuild(PlayerQuestSystem playerQuestSystem) : base(playerQuestSystem) {
     }
-
-    public override PlayerQuestType Type => PlayerQuestType.first_collect;
-
-    public override void Check() {
-        if (PlayerResources.Instance.Stone >= 5) {
-            playerQuestSystem.NextQuest();
-        }
-    }
-
-    public override void Complete() {
-    }
-}
-
-public class FirstBuild : QuestBase {
-    public FirstBuild(PlayerQuestSystem playerQuestSystem) : base(playerQuestSystem) {
-    }
-
-    public override PlayerQuestType Type => PlayerQuestType.first_build;
 
     public override void Init() {
         base.Init();
-        Level.Instance.SetActiveBuilder(PlayerBuildType.Build1);
+        Level.Instance.SetActiveBuilder(PlayerBuildType.FinalBuild);
         PlayerBuilder.Instance.OnBuilding += Building;
     }
 
     private void Building(PlayerBuildType type) {
-        if (type == PlayerBuildType.Build1) {
+        if (type == PlayerBuildType.FinalBuild) {
             playerQuestSystem.NextQuest();
-        }
-    }
-
-    public override void Check() {
-    }
-}
-
-public class SecondBuild : QuestBase {
-    public SecondBuild(PlayerQuestSystem playerQuestSystem) : base(playerQuestSystem) {
-    }
-
-    public override PlayerQuestType Type => PlayerQuestType.first_build;
-
-    public override void Init() {
-        base.Init();
-        Level.Instance.SetActiveBuilder(PlayerBuildType.Build2);
-        PlayerBuilder.Instance.OnBuilding += Building;
-    }
-
-    private void Building(PlayerBuildType type) {
-        if (type == PlayerBuildType.Build2) {
-            playerQuestSystem.NextQuest();
+            PopupManager.Instance.Show<WinPopup>();
         }
     }
 
