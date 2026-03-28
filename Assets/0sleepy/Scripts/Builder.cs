@@ -1,10 +1,9 @@
-using System;
-using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 
 public class Builder : MonoBehaviour {
-    public BuildType buildType;
+    public PlayerBuildType buildType;
+    public GameObject vfx;
     public int wood = 2;
     public int stone = 5;
     public TMP_Text text;
@@ -31,7 +30,7 @@ public class Builder : MonoBehaviour {
     }
 
     private async void DoBuild() {
-        if (buildType == BuildType.None) {
+        if (buildType == PlayerBuildType.None) {
             return;
         }
 
@@ -39,5 +38,10 @@ public class Builder : MonoBehaviour {
         //await UniTask.Delay(200, DelayType.DeltaTime);
         Destroy(gameObject);
         PlayerBuilder.Instance.Create(buildType, transform.position, transform.rotation);
+        if (vfx) {
+            var vfxGo = Instantiate(vfx);
+            vfxGo.transform.position = transform.position + Vector3.up;
+            Destroy(vfxGo, 2f);
+        }
     }
 }

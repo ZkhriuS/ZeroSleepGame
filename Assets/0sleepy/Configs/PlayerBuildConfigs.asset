@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
-  m_Name: BuildConfig
-  m_EditorClassIdentifier: Assembly-CSharp::BuildConfigs
+  m_Script: {fileID: 11500000, guid: bb7a616536705e64187daa6934830ab8, type: 3}
+  m_Name: PlayerBuildConfigs
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBuildConfigs
   configs:
   - type: 1
     prefab: {fileID: 642040611932279369, guid: 5c9036f3c12f3d846a912a12144d5870, type: 3}
