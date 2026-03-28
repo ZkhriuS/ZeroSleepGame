@@ -9,5 +9,6 @@ public class PlayerBuildConfig {
 
 public enum PlayerBuildType {
     None,
-    Test1
+    Build1,
+    Build2,
 }

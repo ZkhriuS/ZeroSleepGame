@@ -36,8 +36,10 @@ public class Builder : MonoBehaviour {
 
         PlayerAnimatorBridge.Instance.Attack();
         //await UniTask.Delay(200, DelayType.DeltaTime);
+        Level.Instance.Remove(this);
         Destroy(gameObject);
-        PlayerBuilder.Instance.Create(buildType, transform.position, transform.rotation);
+        PlayerBuilder.Instance.Create(buildType, transform.position, transform.forward);
+
         if (vfx) {
             var vfxGo = Instantiate(vfx);
             vfxGo.transform.position = transform.position + Vector3.up;

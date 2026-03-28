@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 388015831227221912}
   - component: {fileID: 1243160269502784328}
   - component: {fileID: 9051194656561149247}
+  - component: {fileID: 6672493908884442164}
   m_Layer: 10
   m_Name: Player
   m_TagString: Untagged
@@ -158,6 +159,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimatorBridge
   animator: {fileID: 9139353194101790626}
+--- !u!114 &6672493908884442164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1636290934686316119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d989a44d9bb977545916c23758eaf3f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerQuestSystem
+  CurrentIndex: 0
 --- !u!1 &8653358134841763919
 GameObject:
   m_ObjectHideFlags: 0

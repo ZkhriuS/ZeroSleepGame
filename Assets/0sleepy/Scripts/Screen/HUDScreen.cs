@@ -15,4 +15,8 @@ public class HUDScreen : SingletoneMono<HUDScreen> {
     public void SetStone(int stone) {
         stoneText.SetText("{0}", stone);
     }
+
+    public void SetCurrentQuest() {
+
+    }
 }
