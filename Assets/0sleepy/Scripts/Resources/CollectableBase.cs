@@ -8,6 +8,7 @@ public class CollectableBase : MonoBehaviour {
             collected = true;
             Debug.Log($"{nameof(CollectableBase)}  {name}");
             Collect(this);
+            PlayerAnimatorBridge.Instance.Attack();
             Destroy(gameObject);
         }
     }

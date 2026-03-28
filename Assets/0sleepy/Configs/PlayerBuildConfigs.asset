@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBuildConfigs
   configs:
   - type: 1
-    prefab: {fileID: 642040611932279369, guid: 5c9036f3c12f3d846a912a12144d5870, type: 3}
+    prefab: {fileID: 6254769216310588399, guid: f70cc20526961524dadf5d818b9e3dde, type: 3}
