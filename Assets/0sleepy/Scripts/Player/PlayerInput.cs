@@ -13,14 +13,18 @@ public class PlayerInput : MonoBehaviour {
 
     private void FixedUpdate() {
         var movement = new Vector3(joystick.Horizontal, 0, joystick.Vertical);
+        var movementMagnitude = movement.magnitude;
         var moveVelocity = movement * moveSpeed;
         moveVelocity.y = rb.linearVelocity.y;
+
+        PlayerAnimatorBridge.Instance.SetMoveSpeed(movementMagnitude);
 
         rb.linearVelocity = Vector3.Lerp(
             rb.linearVelocity,
             moveVelocity,
             moveAcceleration * Time.fixedDeltaTime
         );
+
 
         if (movement != Vector3.zero) {
             Quaternion targetRotation = Quaternion.LookRotation(movement);

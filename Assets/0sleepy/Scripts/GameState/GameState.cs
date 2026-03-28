@@ -9,6 +9,7 @@ public class GameState : IStateBase {
         await entry.Initialize();
         await Curtain.Instance.Hide();
         Curtain.Instance.HideRoot();
+        entry.Setup();
     }
 
     public async UniTask Exit() {

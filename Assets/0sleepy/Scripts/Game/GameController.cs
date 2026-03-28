@@ -1,14 +1,25 @@
 using UnityEngine;
 
 public class GameController : SingletoneMono<GameController> {
-    public GameStateType GameStateType { get; private set; } = GameStateType.Menu;
+    public void Setup() {
+        PlayerHealth.Instance.OnChangeHealth += PlayerHealthChange;
+    }
 
-    public void SetGameStateType(GameStateType gameStateType) {
-        GameStateType = gameStateType;
+    void OnDestroy() {
+        if (PlayerHealth.Instance) {
+            PlayerHealth.Instance.OnChangeHealth -= PlayerHealthChange;
+        }
+    }
+
+    private void PlayerHealthChange(int health) {
+        if (health == 0) {
+            LoseGame();
+        }
+    }
+
+    private void LoseGame() {
+        Debug.Log("Lose Game");
     }
 }
 
-public enum GameStateType {
-    Menu,
-    Gameplay
-}
+

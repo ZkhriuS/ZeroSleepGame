@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 
@@ -13,7 +14,6 @@ public class Builder : MonoBehaviour {
         if (triggered) return;
         if (LayerUtils.IsLayer(other.gameObject, LayerType.Player) && Check()) {
             triggered = true;
-            Destroy(gameObject);
             DoBuild();
         }
     }
@@ -30,11 +30,14 @@ public class Builder : MonoBehaviour {
         return true;
     }
 
-    private void DoBuild() {
+    private async void DoBuild() {
         if (buildType == BuildType.None) {
             return;
         }
 
+        PlayerAnimatorBridge.Instance.Attack();
+        //await UniTask.Delay(200, DelayType.DeltaTime);
+        Destroy(gameObject);
         PlayerBuilder.Instance.Create(buildType, transform.position, transform.rotation);
     }
 }
