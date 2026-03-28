@@ -13,6 +13,6 @@ public class CollectableBase : MonoBehaviour {
     }
 
     public virtual void Collect(CollectableBase c) {
-
+        AudioManager.Instance.Play(AudioType.Collect, transform.position);
     }
 }

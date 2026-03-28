@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "BuildConfig", menuName = "ScriptableObjects/BuildConfigs", order = 1)]
+[CreateAssetMenu(fileName = "BuildConfig", menuName = "ScriptableObjects/BuildConfigs")]
 public class BuildConfigs : ScriptableObject {
     public List<BuildConfig> configs;
 }

@@ -45,4 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RootEntry
   gameObjects:
-  - {fileID: 6336583442731216022, guid: 77142095ddf3b204b80e870cf954ead8, type: 3}
+  - {fileID: 8515951983719125190, guid: d49691f0d144e1e4185cb08820bc292e, type: 3}

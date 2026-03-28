@@ -9,5 +9,6 @@ public class PlayerBuilder : SingletoneMono<PlayerBuilder> {
         var go = GameObject.Instantiate(config.prefab);
         go.transform.position = p;
         go.transform.rotation = r;
+        AudioManager.Instance.Play(AudioType.Build, p);
     }
 }
