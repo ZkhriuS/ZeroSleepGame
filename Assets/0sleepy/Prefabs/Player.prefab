@@ -128,6 +128,7 @@ GameObject:
   - component: {fileID: 1775370981149125190}
   - component: {fileID: 8668914977619595546}
   - component: {fileID: 2286067633380847929}
+  - component: {fileID: 388015831227221912}
   m_Layer: 10
   m_Name: Player
   m_TagString: Untagged
@@ -301,3 +302,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerResources
   Wood: 0
   Stone: 0
+--- !u!114 &388015831227221912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1636290934686316119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec6f13a4997fe0478c5ef900f988051, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBuilder
+  buildConfigs: {fileID: 11400000, guid: 694c9424d73bff74daeb1275179e4da3, type: 2}
