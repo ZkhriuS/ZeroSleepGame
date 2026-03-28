@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerQuestSystem : SingletoneMono<PlayerQuestSystem> {
+    public PlayerQuestConfigs Configs;
     public int CurrentIndex;
     public IQuestBase CurrentQuest { get; private set; }
 
@@ -59,41 +60,5 @@ public abstract class QuestBase : IQuestBase {
     public abstract void Check();
 
     public virtual void Complete() {
-    }
-}
-
-
-public class FinalCollect : QuestBase {
-    public FinalCollect(PlayerQuestSystem playerQuestSystem) : base(playerQuestSystem) {
-    }
-
-    public override void Check() {
-        if (PlayerResources.Instance.Wood >= 5 && PlayerResources.Instance.Wood >= 5) {
-            playerQuestSystem.NextQuest();
-        }
-    }
-
-    public override void Complete() {
-    }
-}
-
-public class FinalBuild : QuestBase {
-    public FinalBuild(PlayerQuestSystem playerQuestSystem) : base(playerQuestSystem) {
-    }
-
-    public override void Init() {
-        base.Init();
-        Level.Instance.SetActiveBuilder(PlayerBuildType.FinalBuild);
-        PlayerBuilder.Instance.OnBuilding += Building;
-    }
-
-    private void Building(PlayerBuildType type) {
-        if (type == PlayerBuildType.FinalBuild) {
-            playerQuestSystem.NextQuest();
-            PopupManager.Instance.Show<WinPopup>();
-        }
-    }
-
-    public override void Check() {
     }
 }

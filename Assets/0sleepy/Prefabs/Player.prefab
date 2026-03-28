@@ -171,6 +171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d989a44d9bb977545916c23758eaf3f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerQuestSystem
+  Configs: {fileID: 11400000, guid: dce2060f0fc0a4b4a96eabac6d8754cf, type: 2}
   CurrentIndex: 0
 --- !u!1 &8653358134841763919
 GameObject:

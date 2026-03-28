@@ -15,5 +15,9 @@ public class PlayerQuestConfig {
 
 public enum PlayerQuestType {
     first_collect,
-    first_build
+    first_build,
+    second_collect,
+    second_build,
+    final_collect,
+    final_build,
 }

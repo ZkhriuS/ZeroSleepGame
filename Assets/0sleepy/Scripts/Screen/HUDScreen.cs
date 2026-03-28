@@ -3,6 +3,7 @@ using TMPro;
 public class HUDScreen : SingletoneMono<HUDScreen> {
     public TMP_Text woodText;
     public TMP_Text stoneText;
+    public TMP_Text questText;
 
     public void TestClick() {
         GameStateMachine.Set<GameState>();
@@ -16,7 +17,7 @@ public class HUDScreen : SingletoneMono<HUDScreen> {
         stoneText.SetText("{0}", stone);
     }
 
-    public void SetCurrentQuest() {
-
+    public void SetCurrentQuest(string message) {
+        questText.text = message;
     }
 }

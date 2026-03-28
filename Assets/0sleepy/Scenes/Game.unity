@@ -604,9 +604,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1490842870}
     m_Modifications:
-    - target: {fileID: 1792151424439694348, guid: 9feb4f27fd3336544a8ad255e8cdb269, type: 3}
-      propertyPath: m_IsActive
-      value: 0
+    - target: {fileID: 4581199658737237430, guid: 9feb4f27fd3336544a8ad255e8cdb269, type: 3}
+      propertyPath: m_text
+      value: "\u0421\u0434\u0435\u043B\u0430\u0442\u044C \u043A\u0432\u0435\u0441\u0442"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581199658737237430, guid: 9feb4f27fd3336544a8ad255e8cdb269, type: 3}
+      propertyPath: m_fontSize
+      value: 79.26
       objectReference: {fileID: 0}
     - target: {fileID: 5982545926064493145, guid: 9feb4f27fd3336544a8ad255e8cdb269, type: 3}
       propertyPath: m_Name

@@ -12,8 +12,13 @@ public class PopupManager : SingletoneMono<PopupManager> {
     public PopupBase current;
     public bool processing;
 
+    private void Awake() {
+        foreach (var p in popups) {
+            p.Init();
+        }
+    }
 
-    public async UniTask Show<T>() where T : PopupBase {
+    public async UniTask Show<T>(object ctx = null) where T : PopupBase {
         if (current && current.GetType() == typeof(T)) return;
         if (processing) return;
 
@@ -33,6 +38,7 @@ public class PopupManager : SingletoneMono<PopupManager> {
     }
 
     public async UniTask HideLast() {
+        if (processing) return;
         processing = true;
         canvasGroup.interactable = false;
 
@@ -49,12 +55,13 @@ public class PopupManager : SingletoneMono<PopupManager> {
 public class PopupBase : MonoBehaviour {
     public CanvasGroup canvasGroup;
     private float duration = 0.5f;
-    private void Awake() {
+
+    public void Init() {
         canvasGroup.alpha = 0;
         gameObject.SetActive(false);
     }
 
-    public async UniTask Show() {
+    public virtual async UniTask Show(object ctx = null) {
         gameObject.SetActive(true);
         await canvasGroup.DOFade(1, duration);
     }
